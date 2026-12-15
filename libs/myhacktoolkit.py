@@ -1,20 +1,4 @@
-import os
-os.system("cls")
-os.system("echo off")
-print("Team : Antickers")
-print("status: em desenvolvimento")
-print("""
-  _       _                  _____           _   
- | | ___ | |__  _ __  _   _ |_   _|___  ___ | |_ 
- | |/ _ \| '_ \| '_ \| | | |  | | / _ \/ __|| __|
- | | (_) | | | | | | | |_| |  | ||  __/\__ \| |_ 
- |_|\___/|_| |_|_| |_|\__, |  |_| \___||___/ \__|
-                      |___/                      
-""")
-print("O script foi iniciado!")
-input("Press any key: ")
 
-import mainfiglet
 import socket
 import argparse
 import sys
@@ -182,6 +166,8 @@ def main():
         w_list = args.wordlist if args.wordlist else WORDLIST_DIRETORIOS_PADRAO
         print("[*] Iniciando Pesquisa de Diretórios...")
         run_directories(args.target, w_list)
+    else:
+        print(f"{__file__} -h")
 
 if __name__ == "__main__":
     main()
