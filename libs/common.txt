@@ -26,6 +26,7 @@
 .swf
 .web
 @
+entrar
 _
 _adm
 _admin

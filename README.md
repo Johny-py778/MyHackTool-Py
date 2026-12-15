@@ -1,110 +1,122 @@
-# MyHackTool — Hack Toolkit
+# MyHackTool-Py
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.8+-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python Version">
-  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
-  <img src="https://img.shields.io/badge/Security-Recon-red?style=for-the-badge" alt="Topic">
+  <img src="https://img.shields.io/badge/Python-3-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge" alt="Status: in development">
+  <img src="https://img.shields.io/badge/License-GPL--3.0-green?style=for-the-badge" alt="License: GPL-3.0">
 </p>
 
-O **MyHackTool** é um script em Python desenvolvido para centralizar duas etapas essenciais da fase de reconhecimento (*recon*) em auditorias de segurança e testes de intrusão: a **enumeração de subdomínios via DNS** e a **varredura de diretórios via HTTP/HTTPS**.
+**MyHackTool-Py** é um projeto pessoal desenvolvido em Python com o objetivo de reunir diferentes ferramentas num único ambiente de terminal, servindo como apoio ao estudo de **pentest, redes e cibersegurança**.
 
-A ferramenta utiliza técnicas para minimizar falsos positivos, possui cabeçalhos realistas para evitar bloqueios automáticos simples e suporta o uso de dicionários (*wordlists*) totalmente customizados através de uma interface de linha de comando robusta.
+A ideia do projeto é disponibilizar ferramentas para explorar conceitos usados no dia a dia de um profissional de segurança: descoberta de dispositivos numa rede, reconhecimento de domínios e subdomínios, monitorização de tráfego e interação com bases de dados MySQL. O projeto está em desenvolvimento e algumas funcionalidades ainda podem estar incompletas ou indisponíveis.
 
----
+> **Filosofia do projeto:** o hacking não depende apenas da máquina ou das ferramentas, mas também do conhecimento e da capacidade de análise de quem as utiliza.
 
-## ✨ Funcionalidades Principais
+## Funcionalidades e módulos
 
-* 📡 **Módulo DNS (`--sub`):** Enumeração rápida de subdomínios testando resoluções de IP diretamente via socket.
-* 🌐 **Módulo HTTP (`--dir`):** Brute force de diretórios web com análise inteligente de respostas.
-* 🕵️‍♂️ **Evasion Simples:** Cabeçalhos HTTP (`Headers`) altamente realistas, mimetizando o comportamento do Google Chrome moderno no Windows 11 para contornar assinaturas estáticas básicas.
-* 🎯 **Filtro de Custom 404:** Análise dinâmica de *baseline* que identifica e sinaliza páginas de erro 404 personalizadas ocultas sob códigos de status irregulares.
-* ⚙️ **Interface Amigável:** Integração completa com o `argparse`, oferecendo tratamento flexível de argumentos e menu de ajuda integrado no terminal.
+As ferramentas estão organizadas em módulos dentro da pasta `libs/`.
 
----
+| Módulo | Descrição |
+|---|---|
+| `ip_search.py` | Ferramenta de descoberta de endereços IP numa rede. |
+| `monitor_rede.py` | Módulo de monitorização de rede, relacionado com técnicas de Man-in-the-Middle (MITM). Deve ser utilizado apenas em laboratório próprio ou com autorização explícita. |
+| `myhacktoolkit.py` | Reconhecimento DNS, enumeração de domínios/subdomínios e descoberta de diretórios web. |
+| `mysql_cmd.py` | Prompt de comandos para interação com uma base de dados MySQL. |
+| `wifi_crack.py` | Módulo experimental relacionado com auditoria de palavras-passe Wi-Fi. Utilize apenas em redes próprias ou em ambientes onde exista autorização explícita. |
 
-## 🛠️ Pré-requisitos & Instalação
+O projeto também contém ficheiros auxiliares, como listas de palavras (*wordlists*) e `descricacao.json`, utilizado para guardar descrições dos módulos.
 
-Antes de executar, certifique-se de que possui o Python Versão 3 instalado e a biblioteca `requests` atualizada.
+## Interface de terminal
 
-1. **Clonar o Repositório:**
+O ponto de entrada do projeto é o ficheiro `run.py`. A aplicação apresenta uma interface interativa com o seguinte prompt:
+
+```text
+r00t@h3rc4le5=>
+```
+
+O comando `help` apresenta a ajuda e as ferramentas reconhecidas pelo menu. A interface e o sistema de carregamento dos módulos ainda estão em desenvolvimento; por isso, nem todas as opções descritas ou identificadas no projeto estão necessariamente prontas para utilização.
+
+## Estrutura do projeto
+
+```text
+MyHackTool-Py/
+├── libs/
+│   ├── common.txt
+│   ├── descricacao.json
+│   ├── ip_search.py
+│   ├── monitor_rede.py
+│   ├── myhacktoolkit.py
+│   ├── mysql_cmd.py
+│   ├── subdomains-10000.txt
+│   └── wifi_crack.py
+├── run.py
+├── requere.txt
+├── README.md
+└── LICENSE
+```
+
+- `run.py`: inicialização, menu e encaminhamento das opções.
+- `libs/`: módulos e recursos utilizados pelas ferramentas.
+- `descricacao.json`: descrições associadas aos módulos.
+- `common.txt` e `subdomains-10000.txt`: wordlists utilizadas por funcionalidades de reconhecimento.
+- `requere.txt`: lista atual de dependências Python.
+
+## Images
+![Tela inicial](img/img2.jpg)
+![Tela de help](img/img3.jpg)
+
+## Requisitos
+
+- Python 3 instalado.
+- Sistema Windows é o ambiente inicialmente visado pelo projeto.
+- Dependências indicadas no ficheiro `requere.txt`.
+
+## Instalação
+
+1. Clonar o repositório:
+
    ```bash
    git clone https://github.com/Johny-py778/myhacktool.git
    cd myhacktool
    ```
 
-2. **Instalar Dependências:**
+2. Instalar as dependências:
+
    ```bash
-   pip install -r requirements.txt
+   python -m pip install -r requere.txt
    ```
 
-3. **Wordlists:**
-   Certifique-se de ter as listas de palavras necessárias no diretório do script ou passe o caminho delas nos parâmetros. Por padrão, o script procura por:
-   * `common.txt` (Para diretórios)
-   * `subdomains-10000.txt` (Para subdomínios)
+3. Iniciar o programa:
+
+   ```bash
+   python run.py
+   ```
+
+4. Quando a interface estiver aberta, escrever `help` para consultar o menu de ajuda.
+
+> Nota: o projeto encontra-se em desenvolvimento. A instalação das dependências não garante que todos os módulos estejam funcionais em todas as versões do Windows ou do Python.
+
+## Desenvolvimento
+
+O MyHackTool-Py é um projeto pessoal em evolução. A intenção é reunir ferramentas independentes numa interface comum e, futuramente, permitir ampliar o conjunto de funcionalidades e integrar outras ferramentas.
+
+Contribuições, sugestões e relatos de problemas são bem-vindos. Antes de reportar um erro, indique o sistema operativo, a versão do Python, o módulo utilizado e a mensagem de erro apresentada.
+
+## Uso responsável e aviso legal
+
+O MyHackTool-Py destina-se a **estudo, experimentação em laboratório e auditorias de segurança devidamente autorizadas**. Algumas funcionalidades podem realizar operações intrusivas ou afetar equipamentos, redes e serviços.
+
+- Utilize as ferramentas apenas em sistemas seus ou para os quais tenha autorização explícita.
+- Não execute testes contra redes, dispositivos, domínios ou serviços de terceiros sem autorização.
+- Faça os testes num ambiente controlado sempre que possível.
+- O utilizador é responsável por cumprir as leis e regulamentos aplicáveis.
+
+O autor não se responsabiliza por danos, interrupções, perda de dados ou utilização indevida decorrentes deste software. O projeto é fornecido **"como está"**, sem garantias.
+
+## Licença
+
+Este projeto está disponibilizado sob a **GNU General Public License v3.0 (GPL-3.0)**. Consulte o ficheiro [`LICENSE`](LICENSE) para conhecer os termos completos.
 
 ---
 
-##  Como Utilizar
-
-A sintaxe aceita tanto o alvo quanto as opções em posições flexíveis. Para consultar o manual integrado, execute sem argumentos:
-
-```bash
-python myhacktool.py -h
-```
-
-### Exemplos Práticos:
-
-#### 1. Varredura de Subdomínios (Modo DNS)
-Procura subdomínios válidos associados ao domínio alvo usando a wordlist padrão:
-```bash
-python myhacktool.py --sub exemplo.com 
-```
-
-#### 2. Varredura de Diretórios Web (Modo HTTP)
-Descobre diretórios e arquivos em uma aplicação web com suporte à detecção de tamanho de página:
-```bash
-python myhacktool.py --dir https://exemplo.com 
-```
-## ou 
-```bash
-python myhacktool.py --dir exemplo.com
-```
-
-#### 3. Utilizando Wordlist Customizada (`-w` / `--wordlist`)
-Você pode especificar sua própria lista de termos em qualquer um dos modos:
-```bash
-python myhacktool.py  --sub -w /caminho/minha_lista_sub.txt exemplo.com
-```
-
----
-
-## 📊 Arquitetura do Output
-
-O script possui um sistema de logs em tempo real para facilitar a leitura dos resultados no terminal:
-
-* `[+]` **Status de Sucesso:** Indica um subdomínio resolvido com sucesso ou uma página HTTP válida (Status 200, 301, 302, 403).
-* `[!]` **Alerta Importante:** Indica possíveis páginas 404 customizadas (quando o tamanho da resposta diverge drasticamente do comportamento padrão do host).
-* `[-]` **Erros de Conexão:** Registra falhas na resolução de hosts específicos sem interromper o loop principal.
-
----
-
-## 🔏 Aviso Legal (Disclaimer)
-
-> [!WARNING]
-> **Uso Exclusivamente Educacional e Autorizado:** Esta ferramenta foi criada exclusivamente para fins didáticos, laboratoriais e para apoiar profissionais de segurança em auditorias devidamente autorizadas. O uso deste script contra alvos sem a expressa permissão prévia do proprietário é estritamente proibido e constitui uma violação legal. O desenvolvedor não se responsabiliza por quaisquer danos ou uso indevido deste software.
-
----
-# Markdown
-## 📄 Licença
-
-Este projeto está licenciado sob a **Licença Pública Geral GNU v3.0 (GPLv3)**.
-
-### Resumo dos Termos:
-
-* **Permissões:** Uso comercial, modificação, distribuição e patentes.
-* **Condições:** O código-fonte original e todas as modificações devem ser disponibilizados publicamente sob a mesma licença GPLv3. As alterações feitas no código devem ser documentadas.
-* **Limitações:** O software é fornecido "como está", sem garantias de qualquer tipo por parte do autor.
-
-Para ler a licença completa e detalhada, consulte o ficheiro [LICENSE]
-
-⭐ Se este projeto te ajudou em seus estudos de segurança, considere deixar uma estrela no repositório!
+<p align="center">Projeto pessoal de <strong>Johny Test</strong> · MyHackTool-Py</p>

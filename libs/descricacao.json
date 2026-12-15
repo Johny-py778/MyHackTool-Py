@@ -1,0 +1,19 @@
+[
+    {
+        "ip_search" : "Ferramenta de descoberta de ips na rede"
+    },
+    {
+        "monitor_red" : "Ferramenta pra ataque man-in-the-middle"
+    },
+    {
+        "myhacktoolkit" : "Ferramenta pra descoberta de dns e dominios e subdominios"
+    },
+    {
+        "mysql_cmd" : "Prompt de comando pra mysql"
+    },
+    {
+        "wifi_crack" : "Brutforce de 4 camadas em wi-fi descobertas"
+    }
+    
+    
+]
