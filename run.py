@@ -32,14 +32,14 @@ def search_libs ():
         
             json_data = json.load(json_file)
         
-        if ".json" not in lib and ".txt" not in lib : tool.append(path.join(LIB_DIR,lib));dir =lib
+        if ".json" not in lib and ".txt" not in lib and "__" not in lib : tool.append(path.join(LIB_DIR,lib));dir =lib
 
         for data_j in json_data:
             for d in data_j:
                 if d in lib :
                     tool.append(data_j[d])
         
-        tool.append(f"type: {dir} for entry in menu that tool")
+        if dir: tool.append(f"type: {dir} for entry in menu that tool")
         
         if tool:LIBS["lib-"+str(x)] = tool; x += 1
         tool = []
@@ -68,7 +68,6 @@ def execute_mysql_cmd():
     setdb = input("DatabaseUpdat => ") 
     main (sethost, setuser,setpws,setdb)
 
-search_libs()
 
 def menu_help():
     print("="*40)
@@ -87,7 +86,7 @@ Um porjeto pessoal de johny test johnytesst751@gmail.com
     print(text_intro)
     print("TOOLs deponiveis")
     for lib in LIBS:
-        dir, descri,execute = LIBS[lib]:
+        dir, descri,execute = LIBS[lib]
         print(dir+ "-"*20+descri)
         print(f"\n {execute}")
 
@@ -120,4 +119,5 @@ def main():
                 execute_tool(lib)
             else:
                 search_tool = False
-        
+search_libs()
+main()
